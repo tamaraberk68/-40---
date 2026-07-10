@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>40-нан шығару — Ясира</title>
+<meta name="description" content="Приглашение на праздник 40-нан шығару Ясиры, 15 июля в 13:00.">
+<meta name="theme-color" content="#F3EAD9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-milk:#FFFDF8;
+    --color-ivory:#FFFFF3;
+    --color-beige:#F3EAD9;
+    --color-champagne:#F7E9D2;
+    --color-gold:#C9A66B;
+    --color-gold-dark:#A9824F;
+    --color-warm-white:#FAF6EF;
+    --color-text:#4A3F35;
+    --color-text-light:#8A7A66;
+    --font-heading:'Playfair Display', serif;
+    --font-body:'Montserrat', sans-serif;
+    --shadow-soft:0 10px 40px rgba(169,130,79,0.15);
+    --radius:20px;
+    --transition-slow:.9s cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:var(--font-body);
+    color:var(--color-text);
+    background:linear-gradient(180deg,var(--color-warm-white) 0%,var(--color-beige) 100%);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+
+  h1,h2,h3{font-family:var(--font-heading);font-weight:600;color:var(--color-text)}
+
+  a{color:inherit}
+
+  img{max-width:100%;display:block}
+
+  button{font-family:var(--font-body);cursor:pointer;border:none;background:none}
+
+  :focus-visible{outline:2px solid var(--color-gold-dark);outline-offset:3px;border-radius:4px}
+
+  .divider{
+    width:80px;height:1px;margin:22px auto;
+    background:linear-gradient(90deg,transparent,var(--color-gold),transparent);
+  }
+
+  .glass-card{
+    background:rgba(255,255,255,0.45);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(201,166,107,0.35);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-soft);
+  }
+
+  .gold-btn{
+    display:inline-block;
+    padding:14px 34px;
+    background:linear-gradient(135deg,var(--color-gold),var(--color-gold-dark));
+    color:#fff;
+    border-radius:999px;
+    font-size:.95rem;
+    letter-spacing:.03em;
+    box-shadow:0 8px 24px rgba(169,130,79,0.35);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .gold-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(169,130,79,0.45)}
+
+  section, header, footer{position:relative;padding:90px 20px}
+
+  .container{max-width:920px;margin:0 auto}
+
+  /* ---------- Petals (decorative) ---------- */
+  .petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  .petal{
+    position:absolute;top:-10%;
+    font-size:1.4rem;
+    color:var(--color-gold);
+    opacity:.55;
+    will-change:transform;
+    animation-name:fall,sway;
+    animation-timing-function:linear, ease-in-out;
+    animation-iteration-count:infinite;
+  }
+  @keyframes fall{
+    to{transform:translateY(115vh)}
+  }
+  @keyframes sway{
+    0%,100%{margin-left:0}
+    50%{margin-left:40px}
+  }
+
+  /* ---------- Music button ---------- */
+  .music-btn{
+    position:fixed;top:18px;right:18px;z-index:50;
+    display:flex;align-items:center;gap:8px;
+    padding:10px 16px;
+    background:rgba(255,255,255,0.6);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(201,166,107,0.4);
+    border-radius:999px;
+    font-size:.8rem;
+    color:var(--color-text);
+    box-shadow:var(--shadow-soft);
+    transition:background .3s ease;
+  }
+  .music-btn:hover{background:rgba(255,255,255,0.85)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    background:radial-gradient(circle at 50% 30%, var(--color-champagne) 0%, var(--color-beige) 55%, var(--color-warm-white) 100%);
+    overflow:hidden;
+  }
+  .hero-40{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-family:var(--font-heading);
+    font-size:min(70vw,620px);
+    font-weight:700;
+    color:var(--color-gold);
+    opacity:.08;
+    line-height:1;
+    user-select:none;
+    z-index:0;
+  }
+  .hero-eyebrow{
+    position:relative;z-index:1;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    font-size:.8rem;
+    color:var(--color-gold-dark);
+    margin-bottom:18px;
+  }
+  .hero-title{
+    position:relative;z-index:1;
+    font-style:italic;
+    font-size:clamp(2.6rem,7vw,4.6rem);
+    margin-bottom:10px;
+  }
+  .hero-name{
+    position:relative;z-index:1;
+    font-family:var(--font-heading);
+    font-size:clamp(1.4rem,4vw,2rem);
+    color:var(--color-text-light);
+    letter-spacing:.05em;
+  }
+  .scroll-indicator{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    z-index:1;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    color:var(--color-gold-dark);
+    font-size:.75rem;
+    letter-spacing:.1em;
+    animation:bounce 2.2s infinite;
+  }
+  .scroll-indicator svg{width:18px;height:18px}
+  @keyframes bounce{
+    0%,100%{transform:translate(-50%,0)}
+    50%{transform:translate(-50%,8px)}
+  }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity var(--transition-slow), transform var(--transition-slow)}
+  .reveal.is-visible{opacity:1;transform:translateY(0)}
+
+  /* ---------- Invitation text ---------- */
+  .invitation .glass-card{
+    padding:44px 34px;
+    max-width:680px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .invitation h2{font-style:italic;font-size:1.8rem;margin-bottom:18px}
+  .invitation p{font-size:1.05rem;color:var(--color-text-light)}
+
+  /* ---------- Event details ---------- */
+  .details-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .detail-card{
+    padding:34px 20px;
+    text-align:center;
+  }
+  .detail-card .icon{font-size:1.8rem;margin-bottom:10px}
+  .detail-card h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.15em;color:var(--color-gold-dark);margin-bottom:8px}
+  .detail-card p{font-size:1.15rem}
+
+  /* ---------- Countdown ---------- */
+  .countdown{text-align:center}
+  .countdown h2{font-style:italic;font-size:1.9rem;margin-bottom:34px}
+  .countdown-grid{
+    display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
+  }
+  .countdown-item{
+    padding:22px 18px;
+    min-width:92px;
+  }
+  .countdown-num{font-family:var(--font-heading);font-size:2.2rem;color:var(--color-gold-dark)}
+  .countdown-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-light);margin-top:4px}
+  .countdown-done{
+    font-family:var(--font-heading);
+    font-style:italic;
+    font-size:1.8rem;
+    color:var(--color-gold-dark);
+  }
+
+  /* ---------- Map ---------- */
+  .map-section{text-align:center}
+  .map-section h2{font-style:italic;font-size:1.9rem;margin-bottom:28px}
+  .map-wrap{
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow-soft);
+    border:1px solid rgba(201,166,107,0.35);
+    margin-bottom:28px;
+  }
+  .map-wrap iframe{width:100%;height:340px;border:0;display:block}
+
+  /* ---------- RSVP ---------- */
+  .rsvp{text-align:center}
+  .rsvp h2{font-style:italic;font-size:1.9rem;margin-bottom:10px}
+  .rsvp .subtitle{color:var(--color-text-light);margin-bottom:34px}
+  .rsvp form{
+    max-width:520px;margin:0 auto;
+    padding:38px 30px;
+    text-align:left;
+  }
+  .field{margin-bottom:20px}
+  .field label{display:block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--color-gold-dark);margin-bottom:8px}
+  .field input[type="text"],
+  .field input[type="number"],
+  .field textarea{
+    width:100%;
+    padding:12px 14px;
+    background:rgba(255,255,255,0.7);
+    border:1px solid rgba(201,166,107,0.4);
+    border-radius:10px;
+    font-family:var(--font-body);
+    font-size:.95rem;
+    color:var(--color-text);
+  }
+  .field textarea{resize:vertical;min-height:80px}
+  .radio-group{display:flex;flex-direction:column;gap:10px}
+  .radio-option{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 14px;
+    background:rgba(255,255,255,0.5);
+    border:1px solid rgba(201,166,107,0.3);
+    border-radius:10px;
+  }
+  .radio-option input{accent-color:var(--color-gold-dark)}
+  .rsvp form .gold-btn{width:100%;text-align:center;margin-top:8px}
+  .rsvp-thanks{
+    max-width:520px;margin:0 auto;
+    padding:50px 30px;
+    text-align:center;
+  }
+  .rsvp-thanks .icon{font-size:2.4rem;margin-bottom:14px}
+  .rsvp-thanks p{font-family:var(--font-heading);font-style:italic;font-size:1.25rem}
+
+  /* ---------- Footer ---------- */
+  footer{
+    text-align:center;
+    padding:60px 20px 50px;
+  }
+  .footer-40{
+    font-family:var(--font-heading);
+    font-size:2.4rem;
+    color:var(--color-gold);
+    opacity:.6;
+    margin-bottom:10px;
+  }
+  footer p{color:var(--color-text-light);font-style:italic;font-family:var(--font-heading);font-size:1.05rem}
+
+  /* ---------- To top button ---------- */
+  .to-top-btn{
+    position:fixed;bottom:22px;right:18px;z-index:50;
+    width:46px;height:46px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--color-gold),var(--color-gold-dark));
+    color:#fff;
+    font-size:1.1rem;
+    box-shadow:var(--shadow-soft);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;
+    transform:translateY(10px);
+    transition:opacity .3s ease, transform .3s ease, visibility .3s ease;
+  }
+  .to-top-btn.visible{opacity:1;visibility:visible;transform:translateY(0)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:720px){
+    .details-grid{grid-template-columns:1fr}
+    section, header, footer{padding:64px 16px}
+    .countdown-item{min-width:78px;padding:16px 10px}
+    .countdown-num{font-size:1.7rem}
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{transition:none;opacity:1;transform:none}
+    .petal{animation:none;display:none}
+    .scroll-indicator{animation:none}
+    .gold-btn, .to-top-btn, .music-btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<button class="music-btn" id="musicToggle" aria-pressed="false">
+  <span id="musicIcon">🎵</span><span id="musicLabel">Включить музыку</span>
+</button>
+<!-- Чтобы подключить свою фоновую композицию, положите mp3-файл рядом с этим файлом
+     и укажите его имя в атрибуте src ниже, например src="music.mp3" -->
+<audio id="bgMusic" loop preload="none">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<header class="hero" id="hero">
+  <div class="hero-40" aria-hidden="true">40</div>
+  <p class="hero-eyebrow">Приглашение</p>
+  <h1 class="hero-title">40-нан шығару</h1>
+  <p class="hero-name">Ясиры</p>
+  <a href="#invitation" class="scroll-indicator" aria-label="Прокрутить вниз">
+    <span>Листайте вниз</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</header>
+
+<section id="invitation" class="invitation reveal">
+  <div class="container">
+    <div class="glass-card">
+      <h2>Дорогие родные и друзья!</h2>
+      <p>
+        С теплом и радостью приглашаем вас разделить с нами один из самых нежных дней в жизни нашей семьи —
+        <strong>«40-нан шығару»</strong> нашей доченьки Ясиры. По доброй традиции мы соберём самых близких людей,
+        чтобы вместе отметить этот особенный рубеж и поблагодарить судьбу за счастье, подаренное нам.
+        Будем искренне рады видеть вас рядом!
+      </p>
+      <div class="divider"></div>
+    </div>
+  </div>
+</section>
+
+<section class="event-details reveal">
+  <div class="container">
+    <div class="details-grid">
+      <div class="detail-card glass-card">
+        <div class="icon">📅</div>
+        <h3>Дата</h3>
+        <p>15 июля</p>
+      </div>
+      <div class="detail-card glass-card">
+        <div class="icon">🕐</div>
+        <h3>Время</h3>
+        <p>13:00</p>
+      </div>
+      <div class="detail-card glass-card">
+        <div class="icon">📍</div>
+        <h3>Адрес</h3>
+        <p>ул. Татарская, 41</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="countdown reveal">
+  <div class="container">
+    <h2>До праздника осталось</h2>
+    <div class="countdown-grid" id="countdownTimer">
+      <div class="countdown-item glass-card">
+        <div class="countdown-num" id="cd-days">00</div>
+        <div class="countdown-label">дней</div>
+      </div>
+      <div class="countdown-item glass-card">
+        <div class="countdown-num" id="cd-hours">00</div>
+        <div class="countdown-label">часов</div>
+      </div>
+      <div class="countdown-item glass-card">
+        <div class="countdown-num" id="cd-minutes">00</div>
+        <div class="countdown-label">минут</div>
+      </div>
+      <div class="countdown-item glass-card">
+        <div class="countdown-num" id="cd-seconds">00</div>
+        <div class="countdown-label">секунд</div>
+      </div>
+    </div>
+    <p class="countdown-done" id="countdownDone" hidden>Мы уже празднуем! 🎉</p>
+  </div>
+</section>
+
+<section class="map-section reveal">
+  <div class="container">
+    <h2>Как добраться</h2>
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps?q=%D1%83%D0%BB.%20%D0%A2%D0%B0%D1%82%D0%B0%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2C%2041&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Карта: ул. Татарская, 41"></iframe>
+    </div>
+    <button class="gold-btn" id="routeBtn">Открыть маршрут в 2ГИС</button>
+  </div>
+</section>
+
+<section class="rsvp reveal">
+  <div class="container">
+    <h2>Подтвердите участие</h2>
+    <p class="subtitle">Будем благодарны, если вы сообщите нам о своих планах заранее</p>
+
+    <form id="rsvpForm" class="glass-card">
+      <div class="field">
+        <label for="rsvpName">Ваше имя</label>
+        <input type="text" id="rsvpName" name="name" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="rsvpGuests">Количество гостей</label>
+        <input type="number" id="rsvpGuests" name="guests" min="1" value="1" required>
+      </div>
+      <div class="field">
+        <label>Вы придёте?</label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="answer" value="Обязательно приду" required>
+            <span>Обязательно приду</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="answer" value="К сожалению, не смогу">
+            <span>К сожалению, не смогу</span>
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rsvpComment">Комментарий (по желанию)</label>
+        <textarea id="rsvpComment" name="comment" placeholder="Пожелания, вопросы..."></textarea>
+      </div>
+      <button type="submit" class="gold-btn">Отправить</button>
+    </form>
+
+    <div class="rsvp-thanks glass-card" id="rsvpThanks" hidden>
+      <div class="icon">💛</div>
+      <p>Спасибо! Мы получили ваш ответ и будем рады встрече!</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-40" aria-hidden="true">40</div>
+  <p>С любовью, семья Ясиры ❤️</p>
+</footer>
+
+<button class="to-top-btn" id="toTopBtn" aria-label="Наверх">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Telegram RSVP config ----------
+     Чтобы ответы гостей приходили вам в Telegram одним списком:
+     1. В Telegram напишите @BotFather → /newbot → следуйте подсказкам,
+        скопируйте выданный token (вида "123456789:AA...").
+     2. Откройте чат со своим новым ботом и отправьте ему любое сообщение
+        (например "старт"), чтобы бот вас увидел.
+     3. В браузере откройте:
+        https://api.telegram.org/bot<ВАШ_TOKEN>/getUpdates
+        и найдите в ответе "chat":{"id":ЧИСЛО} — это ваш chat_id.
+        (Если хотите получать ответы в группу — добавьте бота в группу,
+        напишите там что-нибудь и возьмите id группы оттуда же, он будет отрицательным.)
+     4. Впишите token и chat_id ниже вместо заглушек.
+     Если оставить заглушки как есть — отправка в Telegram просто не будет
+     выполняться, а ответы всё равно сохранятся локально в браузере гостя. */
+  var TELEGRAM_BOT_TOKEN = 'ВАШ_TOKEN';
+  var TELEGRAM_CHAT_ID = 'ВАШ_CHAT_ID';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Petals ---------- */
+  if(!reduceMotion){
+    var petalsWrap = document.getElementById('petals');
+    var petalChars = ['❀','✿','❁'];
+    var count = 14;
+    for(var i=0;i<count;i++){
+      var p = document.createElement('span');
+      p.className = 'petal';
+      p.textContent = petalChars[i % petalChars.length];
+      p.style.left = (Math.random()*100) + 'vw';
+      var duration = 12 + Math.random()*10;
+      var swayDuration = 3 + Math.random()*3;
+      p.style.animationDuration = duration + 's, ' + swayDuration + 's';
+      p.style.animationDelay = (Math.random()*duration) + 's, 0s';
+      p.style.fontSize = (1 + Math.random()*1.2) + 'rem';
+      p.style.opacity = (0.3 + Math.random()*0.4).toFixed(2);
+      petalsWrap.appendChild(p);
+    }
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(function(el){ observer.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Countdown ---------- */
+  var targetDate = new Date(2026, 6, 15, 13, 0, 0); // 15 июля 2026, 13:00 (месяцы с 0)
+  var elDays = document.getElementById('cd-days');
+  var elHours = document.getElementById('cd-hours');
+  var elMinutes = document.getElementById('cd-minutes');
+  var elSeconds = document.getElementById('cd-seconds');
+  var timerWrap = document.getElementById('countdownTimer');
+  var doneMsg = document.getElementById('countdownDone');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function updateCountdown(){
+    var diff = targetDate.getTime() - Date.now();
+    if(diff <= 0){
+      timerWrap.hidden = true;
+      doneMsg.hidden = false;
+      clearInterval(countdownInterval);
+      return;
+    }
+    var totalSeconds = Math.floor(diff/1000);
+    var days = Math.floor(totalSeconds / 86400);
+    var hours = Math.floor((totalSeconds % 86400) / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+    elDays.textContent = pad(days);
+    elHours.textContent = pad(hours);
+    elMinutes.textContent = pad(minutes);
+    elSeconds.textContent = pad(seconds);
+  }
+
+  updateCountdown();
+  var countdownInterval = setInterval(updateCountdown, 1000);
+
+  /* ---------- 2GIS route button ---------- */
+  var routeBtn = document.getElementById('routeBtn');
+  var addressQuery = encodeURIComponent('ул. Татарская, 41');
+  var webUrl = 'https://2gis.kz/search/' + addressQuery;
+  var appUrl = 'dgis://2gis.kz/search/' + addressQuery;
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  routeBtn.addEventListener('click', function(){
+    if(isMobile){
+      var hiddenAt = Date.now();
+      window.location.href = appUrl;
+      setTimeout(function(){
+        if(Date.now() - hiddenAt < 1800 && !document.hidden){
+          window.location.href = webUrl;
+        }
+      }, 1200);
+    } else {
+      window.open(webUrl, '_blank', 'noopener');
+    }
+  });
+
+  /* ---------- RSVP form ---------- */
+  var rsvpForm = document.getElementById('rsvpForm');
+  var rsvpThanks = document.getElementById('rsvpThanks');
+  var STORAGE_KEY = 'yasira_40nan_rsvp_responses';
+
+  rsvpForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var formData = new FormData(rsvpForm);
+    var entry = {
+      name: (formData.get('name') || '').toString().trim(),
+      guests: Number(formData.get('guests')) || 1,
+      answer: formData.get('answer') || '',
+      comment: (formData.get('comment') || '').toString().trim(),
+      submittedAt: new Date().toISOString()
+    };
+
+    var stored = [];
+    try{
+      stored = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch(err){
+      stored = [];
+    }
+    stored.push(entry);
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+    } catch(err){ /* localStorage может быть недоступен — просто показываем благодарность */ }
+
+    sendRsvpToTelegram(entry);
+
+    rsvpForm.hidden = true;
+    rsvpThanks.hidden = false;
+  });
+
+  function sendRsvpToTelegram(entry){
+    if(!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID ||
+       TELEGRAM_BOT_TOKEN.indexOf('ВАШ_') === 0 || TELEGRAM_CHAT_ID.indexOf('ВАШ_') === 0){
+      return; // бот не настроен — пропускаем отправку
+    }
+    var text =
+      '🎉 Новый RSVP — 40-нан шығару Ясиры\n\n' +
+      '👤 Имя: ' + entry.name + '\n' +
+      '👥 Гостей: ' + entry.guests + '\n' +
+      '✅ Ответ: ' + entry.answer + '\n' +
+      '💬 Комментарий: ' + (entry.comment || '—');
+
+    fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({chat_id: TELEGRAM_CHAT_ID, text: text})
+    }).catch(function(){ /* нет сети или бот недоступен — гость всё равно увидит "Спасибо" */ });
+  }
+
+  /* ---------- Music toggle ---------- */
+  var musicBtn = document.getElementById('musicToggle');
+  var musicIcon = document.getElementById('musicIcon');
+  var musicLabel = document.getElementById('musicLabel');
+  var bgMusic = document.getElementById('bgMusic');
+  var isPlaying = false;
+
+  musicBtn.addEventListener('click', function(){
+    if(!isPlaying){
+      bgMusic.play().then(function(){
+        isPlaying = true;
+        musicIcon.textContent = '🔊';
+        musicLabel.textContent = 'Выключить музыку';
+        musicBtn.setAttribute('aria-pressed','true');
+      }).catch(function(){
+        musicLabel.textContent = 'Добавьте файл music.mp3';
+      });
+    } else {
+      bgMusic.pause();
+      isPlaying = false;
+      musicIcon.textContent = '🎵';
+      musicLabel.textContent = 'Включить музыку';
+      musicBtn.setAttribute('aria-pressed','false');
+    }
+  });
+
+  /* ---------- To top button ---------- */
+  var toTopBtn = document.getElementById('toTopBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){
+      toTopBtn.classList.add('visible');
+    } else {
+      toTopBtn.classList.remove('visible');
+    }
+  }, {passive:true});
+
+  toTopBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'});
+  });
+
+})();
+</script>
+
+</body>
+</html>
